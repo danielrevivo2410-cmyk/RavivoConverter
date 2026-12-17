@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101026"><meta name="description" content="Ravivo Converter - חיפוש, ניהול והמרת מדיה מורשית">
+<title>Ravivo Converter</title><link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<main class="shell">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">♫</span><span>Ravivo <b>Converter</b></span></a>
+  <div class="top-actions"><span class="online-dot"></span><span>סביבת המדיה שלך</span></div>
+</header>
+<section class="hero">
+  <div class="eyebrow"><span></span> YOUR AUDIO WORKSPACE</div>
+  <h1>כל מה שאתה אוהב לשמוע.<br><em>במקום אחד.</em></h1>
+  <p>חפש מוזיקה, גלה תוכן חדש, נהל פלייליסטים והמר קבצים שיש לך הרשאה להשתמש בהם.</p>
+</section>
+<section class="workspace">
+  <div class="tabbar" role="tablist">
+    <button class="tab active" data-tab="search"><span>⌕</span> חיפוש מוזיקה</button>
+    <button class="tab" data-tab="playlist"><span>☷</span> פלייליסטים</button>
+    <button class="tab" data-tab="convert"><span>⇧</span> המרת קבצים</button>
+  </div>
+
+  <section id="search-panel" class="panel-content">
+    <div class="section-heading"><div><h2>מה מתנגן לך בראש?</h2><p>חיפוש בכמה מקורות מוזיקה במקביל</p></div><span class="mini-badge">MULTI SEARCH</span></div>
+    <div class="searchbar"><span class="search-icon">⌕</span><input id="search-query" type="search" placeholder="חפש שיר, אמן, אלבום או סרטון..." autocomplete="off"><button id="search-button" class="gradient-button">חיפוש <span>←</span></button></div>
+    <div class="filters">
+      <button class="filter active" data-type="all">הכול</button><button class="filter" data-type="songs">שירים</button><button class="filter" data-type="videos">סרטונים</button><button class="filter" data-type="playlists">פלייליסטים</button>
+    </div>
+    <div id="search-status" class="feedback" aria-live="polite">הקלד מילות חיפוש כדי להתחיל.</div>
+    <div id="search-results" class="results-grid"></div>
+  </section>
+
+  <section id="playlist-panel" class="panel-content hidden">
+    <div class="section-heading"><div><h2>הפלייליסט שלך</h2><p>הצג פרטים של פלייליסט ציבורי מ-YouTube</p></div><span class="mini-badge">PLAYLIST</span></div>
+    <div class="searchbar"><span class="search-icon">↗</span><input id="playlist-url" type="url" placeholder="הדבק קישור לפלייליסט ציבורי..." dir="ltr"><button id="load-playlist" class="gradient-button">הצג פלייליסט <span>←</span></button></div>
+    <p class="helper">המערכת מציגה שמות, תמונות וסדר פריטים באמצעות YouTube Data API. היא אינה מורידה מדיה מ-YouTube.</p>
+    <div id="playlist-status" class="feedback" aria-live="polite"></div><div id="playlist-results" class="playlist-list"></div>
+  </section>
+
+  <section id="convert-panel" class="panel-content hidden">
+    <div class="section-heading"><div><h2>המרת קבצים ל-MP3</h2><p>המר קובצי מדיה שבבעלותך או שיש לך הרשאה לעבד</p></div><span class="mini-badge">FFMPEG</span></div>
+    <label class="dropzone" id="dropzone" for="media-files">
+      <span class="upload-icon">⇧</span><strong>גרור קבצים לכאן או <u>בחר מהמכשיר</u></strong><small>אודיו ווידאו · עד 100MB לקובץ · עד 20 קבצים</small>
+      <input id="media-files" type="file" accept="audio/*,video/*,.mkv,.flac,.opus" multiple>
+    </label>
+    <div id="selected-files" class="selected-files"></div>
+    <div class="convert-controls"><label for="quality">איכות MP3</label><select id="quality"><option value="standard">רגילה · 192 kbps</option><option value="high">גבוהה · 256 kbps</option><option value="low">חסכונית · 128 kbps</option></select><button id="convert-button" class="gradient-button" disabled>המר והורד <span>↓</span></button></div>
+    <div id="convert-status" class="feedback" aria-live="polite"></div>
+    <p class="helper">קובץ אחד יורד כ-MP3. כמה קבצים נארזים בקובץ ZIP אחד. נדרש FFmpeg מותקן בשרת.</p>
+  </section>
+</section>
+<footer><span class="footer-brand">Ravivo Converter</span><span>נבנה באהבה למוזיקה · ASP.NET Core</span></footer>
+</main>
+<script src="/app.js?v=3"></script>
+</body></html>
